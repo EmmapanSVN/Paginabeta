@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Zona de minijuegos</title>
+  <style>
+    :root { --ink:#38284d; --pink:#ff6fa7; --yellow:#ffd75b; --paper:#fff9ef; --purple:#8c70ca; }
+    * { box-sizing:border-box; }
+    body { margin:0; color:var(--ink); font-family:Georgia, 'Times New Roman', serif; background:linear-gradient(135deg,#fff6db,#f8dcf0); }
+    button { font:inherit; cursor:pointer; }
+    .site-header { padding:30px 18px; color:rgb(245,225,225); background:#000; text-align:center; }
+    .site-header h1 { margin:0; color:rgb(245,225,225); font-size:clamp(1.7rem,4vw,3rem); text-shadow:none; }
+    .site-header p { max-width:850px; margin:14px auto 0; line-height:1.5; }
+    .site-menu { padding:15px; background:#e5a0fa; text-align:center; }
+    .site-menu a { margin:0 20px; color:#fff; font:18px Arial,sans-serif; text-decoration:none; }
+    .site-menu a:hover { color:#00ffff; }
+    .hero { position:relative; min-height:100vh; padding:36px 18px 64px; overflow:hidden; }
+    .hero::before,.hero::after { content:''; position:absolute; z-index:0; top:20px; bottom:0; width:clamp(130px,15vw,245px); background-repeat:repeat-y; background-position:top center; background-size:100% auto; pointer-events:none; }
+    .hero::before { left:12px; background-image:url('Imagenes/bikini1.jpg'); }
+    .hero::after { right:12px; background-image:url('Imagenes/bikini2.jpg'); }
+    .wrap { position:relative; z-index:1; width:min(1060px,100%); margin:auto; }
+    .jellyfish { position:absolute; z-index:0; width:clamp(55px,7vw,105px); opacity:.85; pointer-events:none; animation:float-up 18s linear infinite; }
+    .jellyfish-one { left:18%; bottom:-130px; animation-delay:-5s; }
+    .jellyfish-two { right:18%; bottom:-190px; animation-duration:23s; animation-delay:-13s; }
+    .jellyfish-three { left:5%; bottom:-110px; width:clamp(45px,5vw,85px); animation-duration:16s; animation-delay:-9s; }
+    .jellyfish-four { right:7%; bottom:-150px; width:clamp(48px,5.5vw,92px); animation-duration:20s; animation-delay:-3s; }
+    .jellyfish-five { left:34%; bottom:-210px; width:clamp(42px,5vw,78px); animation-duration:24s; animation-delay:-17s; }
+    .jellyfish-six { right:35%; bottom:-120px; width:clamp(50px,6vw,96px); animation-duration:19s; animation-delay:-12s; }
+    .jellyfish-seven { left:72%; bottom:-180px; width:clamp(40px,4.7vw,76px); animation-duration:22s; animation-delay:-7s; }
+    @keyframes float-up { from { transform:translateY(0) rotate(-6deg); } 50% { transform:translateY(-52vh) rotate(7deg); } to { transform:translateY(calc(-100vh - 230px)) rotate(-5deg); } }
+    .top { display:flex; justify-content:space-between; gap:20px; align-items:center; margin-bottom:24px; }
+    h1,h2,p { margin:0; }
+    h1 { font-size:clamp(2rem,5vw,3.7rem); color:#6b4a98; text-shadow:2px 2px 0 #fff; }
+    .counter { background:#fff; border:3px solid #ffb7d3; border-radius:22px; padding:12px 19px; text-align:center; box-shadow:0 7px 0 #f1c9da; font-weight:bold; white-space:nowrap; }
+    .counter b { display:block; color:#ef4d8a; font-size:1.35rem; }
+    .game-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:18px; }
+    .card,.rewards,.comic { background:rgba(255,255,255,.88); border:2px solid #fff; border-radius:25px; padding:20px; box-shadow:0 12px 30px #875c8630; }
+    .card { min-height:285px; display:flex; flex-direction:column; align-items:center; text-align:center; overflow:hidden; }
+    .card h2 { font-size:1.38rem; }
+    .card p { margin:10px 0 16px; line-height:1.35; min-height:42px; }
+    .game-btn,.comic-nav { border:0; border-radius:999px; background:var(--purple); color:#fff; padding:11px 17px; font-weight:bold; box-shadow:0 4px 0 #644a98; }
+    .game-btn:active,.comic-nav:active { transform:translateY(3px); box-shadow:0 1px 0 #644a98; }
+    .playfield { width:100%; flex:1; min-height:118px; position:relative; overflow:hidden; border-radius:16px; background:#fff5c6; border:2px dashed #f6c65f; }
+    .hidden { display:none !important; }
+    .falling { position:absolute; font-size:2.05rem; user-select:none; cursor:pointer; animation:fall 3s linear forwards; }
+    .bonus-fragment { outline:3px solid #ff2e45; border-radius:50%; box-shadow:0 0 8px #ff2e45,0 0 18px #ff5265,0 0 28px #fff; animation:bonus-glow .65s ease-in-out infinite alternate; }
+    .falling.bonus-fragment { animation:fall 3s linear forwards,bonus-glow .65s ease-in-out infinite alternate; }
+    @keyframes bonus-glow { to { filter:brightness(1.35); box-shadow:0 0 12px #ff001e,0 0 27px #ff5265,0 0 38px #fff; } }
+    @keyframes fall { from { transform:translateY(-45px) rotate(0deg); } to { transform:translateY(160px) rotate(300deg); } }
+    .game-note { margin-top:8px; min-height:20px; font-size:.9rem; font-weight:bold; color:#a2698a; }
+    .bubble-field { background:linear-gradient(#d9f6ff,#a7ddeb); }
+    .bubble { position:absolute; width:53px; height:53px; border-radius:50%; border:3px solid #fff; background-size:cover; background-position:center; box-shadow:inset 4px 4px 8px #ffffffa8,0 3px 7px #4f91a855; cursor:pointer; }
+    .bubble.gold { outline:3px solid #ffd34f; }
+    .bubble.bonus-fragment { border-color:#fff; outline-color:#ff102a; }
+    .memory-board { display:grid; grid-template-columns:repeat(4,1fr); gap:7px; padding:7px; background:#f6e8ff; }
+    .memory-card { min-height:51px; border:0; border-radius:10px; background:#9676c9; color:transparent; font-size:1.5rem; }
+    .memory-card.open,.memory-card.matched { background:#fff; color:initial; }
+    .memory-card.bonus-memory { background:#d91d3d; box-shadow:inset 0 0 0 2px #fff,0 0 10px #ff2e45; }
+    .memory-card.bonus-memory.open,.memory-card.bonus-memory.matched { background:#fff1f3; color:#d91d3d; }
+    .rewards { margin-top:28px; }
+    .rewards-area { display:grid; grid-template-columns:190px minmax(0,1fr) 190px; gap:20px; align-items:center; }
+    .reward-side-gif { width:100%; max-height:290px; object-fit:contain; }
+    .section-title { text-align:center; color:#6b4a98; font-size:1.75rem; margin-bottom:17px; }
+    .reward-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(116px,1fr)); gap:12px; }
+    .reward { min-width:0; min-height:152px; padding:10px; display:flex; flex-direction:column; justify-content:center; align-items:center; text-align:center; border-radius:16px; background:#f0eaf4; border:1px solid #e0d3e6; }
+    .reward.unlocked { background:#fff4c9; border-color:#ffd36c; }
+    .reward .lock { font-size:2rem; }
+    .reward strong { margin-top:7px; }
+    .reward small { display:block; margin-top:4px; }
+    .reward button { margin-top:9px; border:0; border-radius:10px; padding:6px 10px; color:white; background:#e96198; }
+    .reward img,.reward video { width:100%; height:70px; border-radius:8px; object-fit:cover; }
+    .calendar-stack { position:relative; width:78px; height:74px; margin:0 auto 6px; cursor:pointer; }
+    .calendar-stack img { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; border-radius:5px; box-shadow:0 2px 0 #b46a76, 3px 4px 0 #f7bdc8; transition:transform .25s, opacity .25s; }
+    .calendar-stack img:nth-child(2) { transform:translate(2px,2px); opacity:.68; }
+    .calendar-stack img:nth-child(3) { transform:translate(4px,4px); opacity:.38; }
+    .calendar-book { position:relative; width:min(315px,100%); height:min(52vh,420px); margin:auto; overflow:hidden; border-radius:8px; background:#fff; box-shadow:0 7px 15px #6d415533; }
+    .calendar-book img { position:absolute; inset:0; width:100%; height:100%; object-fit:contain; background:#fff; border-radius:8px; }
+    .calendar-book img.tear-off { animation:tear-calendar .65s cubic-bezier(.54,.02,.82,.48) forwards; pointer-events:none; }
+    @keyframes tear-calendar { to { transform:translateY(115%) rotate(5deg); opacity:0; } }
+    .calendar-hint { margin:12px 0 0; color:#805a92; font-weight:bold; }
+    .comic { margin-top:42px; padding:28px; }
+    .comic.locked { position:relative; }
+    .comic.locked .comic-page { filter:grayscale(1); }
+    .comic-page { min-height:430px; display:grid; grid-template-columns:1.05fr 1fr; gap:28px; align-items:center; padding:20px; background:var(--paper); border:3px solid #eadabf; }
+    .comic-art { min-height:310px; border-radius:8px; display:grid; place-items:center; overflow:hidden; background:linear-gradient(150deg,#bcebd7,#fff6a8 50%,#ffbfce); border:7px solid white; box-shadow:0 4px 12px #916b5733; }
+    .comic-art img { width:100%; height:100%; min-height:310px; object-fit:contain; background:#fff; }
+    .comic-copy { font-size:1.2rem; line-height:1.7; }
+    .comic-copy h3 { font-size:2rem; color:#d95387; margin:0 0 10px; }
+    .comic-controls { display:flex; align-items:center; justify-content:space-between; gap:12px; margin-top:19px; }
+    .comic-nav:disabled { opacity:.4; cursor:not-allowed; }
+    .toast { position:fixed; inset:auto 18px 20px auto; max-width:300px; color:#5a3468; background:#fff; border:2px solid #ffd16c; border-radius:16px; padding:13px 17px; box-shadow:0 10px 25px #49304d42; transform:translateY(110px); transition:.35s; z-index:5; }
+    .toast.show { transform:none; }
+    .ad-modal { position:fixed; inset:0; z-index:20; display:grid; place-items:center; padding:20px; background:#2d173baf; }
+    .ad-box { position:relative; width:min(690px,100%); max-height:90vh; overflow:auto; padding:38px 24px 25px; border:5px solid #ffd76f; border-radius:20px; background:#fff9ea; box-shadow:0 16px 45px #170b20aa; text-align:center; }
+    .ad-box h3 { margin:0 30px 18px; color:#d95387; font-size:1.7rem; }
+    .ad-box img,.ad-box video { display:block; width:100%; max-height:65vh; object-fit:contain; border-radius:10px; background:#181018; }
+    .ad-poem { white-space:pre-line; font-size:1.16rem; line-height:1.7; text-align:left; }
+    .final-note { margin:20px 0 0; padding:16px 18px; color:#fff; background:#15102b; border:2px solid #65f7ff; border-radius:12px; box-shadow:0 0 7px #65f7ff,0 0 18px #ff55d7,inset 0 0 14px #3e2c78; font:1.05rem/1.55 Arial,sans-serif; text-shadow:0 0 6px #fff; white-space:pre-line; }
+    .ad-close { position:absolute; top:9px; right:11px; width:37px; height:37px; border:0; border-radius:50%; background:#e9578e; color:white; font-size:1.6rem; line-height:1; }
+    .argentina-clicker { position:fixed; left:18px; bottom:18px; z-index:15; width:clamp(105px,13vw,165px); padding:0; overflow:hidden; border:3px solid #fff; border-radius:16px; background:#fff; box-shadow:0 8px 20px #2d173b73; }
+    .argentina-clicker img { display:block; width:100%; aspect-ratio:1; object-fit:cover; user-select:none; }
+    .argentina-clicker:active { transform:scale(.96); }
+    .argentina-clicker.clicked { animation:argentina-bonk .2s ease-in-out; }
+    .argentina-clicker-count { position:absolute; right:6px; bottom:6px; min-width:28px; padding:3px 6px; border-radius:999px; color:#fff; background:#38284dcc; font:700 .78rem Arial,sans-serif; }
+    @keyframes argentina-bonk { 50% { transform:rotate(-4deg) scale(1.06); } }
+    .clicker-ad { z-index:30; }
+    .clicker-ad .ad-box { width:min(780px,100%); }
+    .greeting-files { position:fixed; z-index:16; top:50%; right:22px; width:min(330px,calc(100vw - 44px)); padding:19px; color:#38284d; background:rgba(255,249,239,.97); border:3px solid #ffd36c; border-radius:18px; box-shadow:0 12px 30px #49304d55; transform:translateY(-50%); }
+    .greeting-files h2 { margin:0 0 10px; color:#d95387; font-size:1.3rem; text-align:center; }
+    .greeting-files p { line-height:1.45; text-align:center; }
+    .greeting-countdown { margin:14px 0; padding:9px; color:#6b4a98; background:#f3e9ff; border-radius:10px; font-weight:bold; text-align:center; }
+    .greeting-file-list { display:grid; gap:8px; margin:0; padding:0; list-style:none; }
+    .greeting-file-list button { width:100%; border:0; border-radius:10px; padding:9px 12px; color:#fff; background:#e96198; font-weight:bold; }
+    .greeting-file-list button:disabled { color:#8c7896; background:#ded6e2; cursor:not-allowed; }
+    @media(max-width:1250px) { .hero::before,.hero::after { display:none; } }
+    @media(max-width:980px) { .reward-grid { grid-template-columns:repeat(4,1fr); } }
+    @media(max-width:760px) { .site-menu a { display:inline-block; margin:7px 10px; font-size:15px; } .top { align-items:flex-start; flex-direction:column; } .game-grid { grid-template-columns:1fr; } .rewards-area { grid-template-columns:1fr; } .reward-side-gif { display:none; } .reward-grid { grid-template-columns:repeat(2,1fr); } .comic-page { grid-template-columns:1fr; min-height:0; } .argentina-clicker { left:10px; bottom:10px; width:105px; } .greeting-files { position:relative; top:auto; right:auto; width:min(100% - 24px,430px); margin:18px auto; transform:none; } }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <h1>⊂( ◕‿◕ )⊃ ¡𝙵𝚎𝚕𝚒𝚣 𝚌𝚞𝚖𝚙𝚕𝚎𝚊ñ𝚘𝚜, 𝙰𝚕𝚒! ⊂( ◕‿◕ )⊃</h1>
+    <p>Bienvenida a tu mini casino donde podrás enviciarte un rato y conseguir recompensas, se supone que era secreto así que, qué buen ojo traes.</p>
+  </header>
+  <nav class="site-menu"><a href="index.html" target="contenido">INICIO</a><a href="galeria.html" target="contenido">MOMENTOS</a><a href="video.html" target="contenido">VIDEO ESPECIAL</a><a href="secreto.html" target="contenido">REDEEM A CODE</a></nav>
+  <main class="hero"><img class="jellyfish jellyfish-one" src="Imagenes/medusa1.png" alt=""><img class="jellyfish jellyfish-two" src="Imagenes/medusa2.png" alt=""><img class="jellyfish jellyfish-three" src="Imagenes/medusa1.png" alt=""><img class="jellyfish jellyfish-four" src="Imagenes/medusa2.png" alt=""><img class="jellyfish jellyfish-five" src="Imagenes/medusa1.png" alt=""><img class="jellyfish jellyfish-six" src="Imagenes/medusa2.png" alt=""><img class="jellyfish jellyfish-seven" src="Imagenes/medusa1.png" alt=""><div class="wrap">
+    <header class="top"><h1>Zona de minijuegos</h1><div class="counter">Fragmentos <b><span id="fragmentCount">0</span> / 500</b></div></header>
+    <section class="game-grid" aria-label="Minijuegos">
+      <article class="card"><h2>Atrapa cosas kawaiis</h2><p>Atrapa 🌻 👢 ⭐ y evita 💀 ⛈️.</p><div class="playfield hidden" id="catchField"></div><button class="game-btn" id="catchStart">¡Jugar!</button><div class="game-note" id="catchNote"></div></article>
+      <article class="card"><h2>Explota burbujas burbujosas</h2><p>Las burbujas doradas guardan más fragmentos.</p><div class="playfield bubble-field hidden" id="bubbleField"></div><button class="game-btn" id="bubbleStart">¡Jugar!</button><div class="game-note" id="bubbleNote"></div></article>
+      <article class="card"><h2>Memorama</h2><p>Encuentra similares para probar tu memoria de pez dorado y para recuperar fragmentos.</p><div class="playfield memory-board hidden" id="memoryBoard"></div><button class="game-btn" id="memoryStart">Comenzar</button><div class="game-note" id="memoryNote"></div></article>
+    </section>
+    <div class="rewards-area"><img class="reward-side-gif" src="Imagenes/patricio1.gif" alt="Patricio animado"><section class="rewards"><h2 class="section-title">Recompensas desbloqueadas</h2><div class="reward-grid" id="rewardGrid"></div></section><img class="reward-side-gif" src="Imagenes/patricio2.gif" alt="Patricio animado"></div>
+    <section class="comic"><h2 class="section-title">Cómic</h2><div class="comic-page"><div class="comic-art" id="comicArt">🌻</div><div class="comic-copy"><h3 id="comicTitle"></h3><p id="comicText"></p></div></div><div class="comic-controls"><button class="comic-nav" id="prevPage">← Página anterior</button><span id="pageCounter"></span><button class="comic-nav" id="nextPage">Siguiente →</button></div></section>
+  </div></main><div class="toast" id="toast"></div>
+  <section class="ad-modal hidden" id="adModal" role="dialog" aria-modal="true" aria-labelledby="adTitle"><div class="ad-box"><button class="ad-close" id="adClose" aria-label="Cerrar anuncio">×</button><h3 id="adTitle"></h3><div id="adContent"></div></div></section>
+  <button class="argentina-clicker" id="argentinaClicker" type="button" aria-label="Haz clic en Argentina">
+    <img id="argentinaImage" src="Imagenes/argentina.png" alt="Argentina">
+    <span class="argentina-clicker-count" id="argentinaClickCount">0 / 50</span>
+  </button>
+  <section class="ad-modal clicker-ad hidden" id="clickerAdModal" role="dialog" aria-modal="true" aria-labelledby="clickerAdTitle">
+    <div class="ad-box"><button class="ad-close" id="clickerAdClose" aria-label="Cerrar anuncio">×</button><h3 id="clickerAdTitle">Zape argentino por que sí</h3><video id="clickerAdVideo" src="video/sapeargentino.mp4" controls playsinline></video></div>
+  </section>
+  <audio id="bonkSound" src="sonidos/bonk.mp3" preload="auto"></audio>
+  <aside class="greeting-files hidden" id="greetingFiles" aria-live="polite">
+    <h2>Registro de archivos</h2>
+    <p>Decidí pedir ayuda para felicitarte... pero mi presupuesto no alcanzó para contratar celebridades que conoces así que me fui por las versiones Temu</p>
+    <div class="greeting-countdown" id="greetingCountdown">Disponible en 01:00:00</div>
+    <ul class="greeting-file-list">
+      <li><button type="button" data-greeting-video="video/Saludo1.mp4" disabled>saludo especial</button></li>
+      <li><button type="button" data-greeting-video="video/Saludo2.mp4" disabled>saludo particular</button></li>
+      <li><button type="button" data-greeting-video="video/Saludo3.mp4" disabled>saludo singular</button></li>
+    </ul>
+  </aside>
+  <audio id="casinoMusic" src="musica/PatrickSeahorse.mp3" loop autoplay></audio>
+  <script>
+    let fragments = 0;
+    const count = document.querySelector('#fragmentCount'), toast = document.querySelector('#toast');
+    const casinoMusic=document.querySelector('#casinoMusic');
+    let resumeCasinoMusicAfterVideo=false;
+    function continueCasinoMusic(){if(!resumeCasinoMusicAfterVideo)return;resumeCasinoMusicAfterVideo=false;casinoMusic.muted=false;casinoMusic.play().catch(()=>{});}
+    document.addEventListener('play',event=>{if(event.target instanceof HTMLVideoElement){resumeCasinoMusicAfterVideo=!casinoMusic.paused;casinoMusic.pause();}},true);
+    document.addEventListener('ended',event=>{if(event.target instanceof HTMLVideoElement)continueCasinoMusic();},true);
+    const rewards = [
+      { at:5, icon:'📷', title:'Imagen', file:'Imagenes/recompensa1.jpg', type:'image' },
+      { at:25, icon:'🎥', title:'Video corto', file:'video/recompensa2.mp4', type:'video' },
+      { at:50, icon:'🎥', title:'Segundo video', file:'video/recompensa3.mp4', type:'video' },
+      { at:75, icon:'✍️', title:'Premio No4', message:'Y entonces, un día, alguien entra en tu vida...\n\nUn completo desconocido que se vuelve tan importante para ti.\n\nY sentirás como si lo hubieras conocido desde siempre.\n\nCompletamente ajenos al mundo exterior.\n\nHacen que las horas se sientan como minutos.\n\nAciertan justo donde todos los demás se equivocaron.' },
+      { at:100, icon:'✍️', title:'Premio No5', message:'Me gusta que me cuentes tu día,\n\nque me hables de tus sueños, de tus planes,\n\nme gusta esa confianza con la que cada día\n\nme compartes un pedacito más de tu vida,\n\nde todo lo hermoso que hay en ella\n\ny por supuesto, en ti.' }
+      ,{ at:300, icon:'📅', title:'Calendario', type:'calendar', files:['Imagenes/calendario1.jpg','Imagenes/calendario2.jpg','Imagenes/calendario3.jpg','Imagenes/calendario4.jpg','Imagenes/calendario5.jpg','Imagenes/calendario6.jpg','Imagenes/calendario7.jpg'] }
+      ,{ at:500, icon:'💨', title:'Atomizador', file:'Imagenes/atomizador.jpg', audio:'musica/atomizador.mp3', type:'audio-image' }
+      ,{ icon:'🏆', title:'Premio final', type:'final', requiresAll:true, video:'video/premiofinal.mp4', image:'Imagenes/premiofinal.jpg' }
+    ];
+    function showToast(message) { toast.textContent = message; toast.style.whiteSpace = 'pre-line'; toast.classList.add('show'); clearTimeout(showToast.timer); showToast.timer = setTimeout(() => toast.classList.remove('show'), 8000); }
+    function render() {
+      count.textContent = fragments;
+      document.querySelector('#rewardGrid').innerHTML = rewards.map(r => {
+        const unlocked = r.requiresAll ? rewards.filter(other=>!other.requiresAll).every(other=>fragments>=other.at) : fragments >= r.at;
+        let content = `<span class="lock">${unlocked ? r.icon : '🔒'}</span><strong>${unlocked ? r.title : '???'}</strong><small>${unlocked ? 'Desbloqueada' : (r.requiresAll ? 'Al desbloquear todos los premios' : `A los ${r.at} fragmentos`)}</small>`;
+        if (unlocked && r.type === 'image') content += `<button data-open="${r.file}">Ver imagen</button>`;
+        if (unlocked && r.type === 'video') content += `<button data-video="${r.file}">Ver video</button>`;
+        if (unlocked && r.type === 'calendar') content += `<div class="calendar-stack" data-calendar='${JSON.stringify(r.files)}' role="button" tabindex="0" aria-label="Abrir calendario de 7 hojas"><img src="${r.files[0]}" alt="Calendario"><img src="${r.files[1]}" alt=""><img src="${r.files[2]}" alt=""></div><button data-calendar='${JSON.stringify(r.files)}'>Arrancar hojas</button>`;
+        if (unlocked && r.type === 'audio-image') content += `<button data-atomizer-image="${r.file}" data-atomizer-audio="${r.audio}">Ver y escuchar</button>`;
+        if (unlocked && r.type === 'final') content += `<button data-final-video="${r.video}" data-final-image="${r.image}">Abrir premio</button>`;
+        if (unlocked && r.message) content += `<button data-message="${r.message}">Leer</button>`;
+        return `<div class="reward ${unlocked ? 'unlocked':''}">${content}</div>`;
+      }).join('');
+    }
+    function addFragments(amount) { const before = fragments; fragments = Math.min(500, fragments + amount); render(); updateComicAccess(); showToast(`✨ +${fragments - before} fragmento${amount !== 1 ? 's' : ''} de recuerdos`); rewards.forEach(r => { if (before < r.at && fragments >= r.at) showToast(`🎁 ¡Nueva recompensa desbloqueada: ${r.title}!`); }); }
+    const adModal=document.querySelector('#adModal'), adTitle=document.querySelector('#adTitle'), adContent=document.querySelector('#adContent');
+    function openAd(title, type, value, audioSrc) { adTitle.textContent=title; adContent.innerHTML=''; if(type==='image'){const image=new Image();image.src=value;image.alt=title;adContent.append(image);} else if(type==='video'){const video=document.createElement('video');video.src=value;video.controls=true;video.autoplay=true;adContent.append(video);} else if(type==='final'){const video=document.createElement('video');const note=document.createElement('p');note.className='final-note';note.textContent='«musician» está hecho en realidad a partir de una muestra de una colaboración inédita que comenzó con kerokerobonito.\n\n— Aquí hay una visualización de cómo se cortó.';video.src=value;video.controls=true;video.autoplay=true;video.onerror=()=>{const image=new Image();image.src=audioSrc;image.alt=title;adContent.replaceChildren(image,note);};adContent.append(video,note);} else if(type==='calendar'){let page=0;const book=document.createElement('div');const hint=document.createElement('p');const next=document.createElement('button');book.className='calendar-book';const pages=value.map((file,index)=>{const image=new Image();image.src=file;image.alt=`Hoja ${index+1} del calendario`;image.style.zIndex=value.length-index;image.style.transform=`translateY(${Math.min(index,5)*2}px)`;book.append(image);return image;});hint.className='calendar-hint';hint.textContent=`Hoja 1 de ${pages.length}`;next.textContent='Arrancar hoja';next.className='game-btn';next.style.marginTop='4px';next.onclick=()=>{if(page>=pages.length)return;next.disabled=true;pages[page].classList.add('tear-off');setTimeout(()=>{page++;hint.textContent=page<pages.length?`Hoja ${page+1} de ${pages.length}`:'Ya arrancaste todas las hojas';next.disabled=page>=pages.length;next.textContent=page>=pages.length?'Calendario terminado':'Arrancar hoja';},650);};adContent.append(book,hint,next);} else if(type==='audio-image'){const image=new Image();image.src=value;image.alt=title;const audio=new Audio(audioSrc);audio.controls=true;audio.autoplay=true;adContent.append(image,audio);} else {const poem=document.createElement('p');poem.className='ad-poem';poem.textContent=value;adContent.append(poem);} adModal.classList.remove('hidden'); }
+    function closeAd(){adContent.innerHTML='';adModal.classList.add('hidden');continueCasinoMusic();}
+    document.querySelector('#adClose').onclick=closeAd; adModal.onclick=e=>{if(e.target===adModal)closeAd();}; document.addEventListener('keydown',e=>{if(e.key==='Escape')closeAd();});
+    document.querySelector('#rewardGrid').addEventListener('click', e => { const calendar=e.target.closest('[data-calendar]'); if (e.target.dataset.open) openAd('Premio No1', 'image', e.target.dataset.open); if (e.target.dataset.video) openAd('Premio No2', 'video', e.target.dataset.video); if (e.target.dataset.message) openAd(e.target.closest('.reward').querySelector('strong').textContent, 'poem', e.target.dataset.message); if (calendar) openAd('Premio No2 y 3', 'calendar', JSON.parse(calendar.dataset.calendar)); if (e.target.dataset.atomizerImage) openAd('Premio No3', 'audio-image', e.target.dataset.atomizerImage, e.target.dataset.atomizerAudio); if (e.target.dataset.finalVideo) openAd('Premio final', 'final', e.target.dataset.finalVideo, e.target.dataset.finalImage); });
+    let catchTimer;
+    document.querySelector('#catchStart').onclick = () => { const field = document.querySelector('#catchField'), note = document.querySelector('#catchNote'); field.innerHTML=''; field.classList.remove('hidden'); note.textContent='¡Tienes 15 segundos!'; let remaining=15; clearInterval(catchTimer); const spawn = setInterval(() => { const good=['🌻','👢','⭐'], bad=['💀','⛈️'], bonus=Math.random()<.04, isGood=!bonus&&Math.random()>.32, el=document.createElement('span'); el.className='falling'+(bonus?' bonus-fragment':''); el.textContent=bonus?'💎':(isGood?good:bad)[Math.floor(Math.random()*(isGood?3:2))]; el.style.left=Math.random()*80+5+'%'; el.onclick=()=>{ if(bonus){addFragments(10);showToast('💎 ¡Objeto especial! +10 fragmentos');}else if(isGood)addFragments(1);else showToast('¡Ese objeto no era un recuerdo!'); el.remove(); }; field.appendChild(el); setTimeout(()=>el.remove(),3000); },650); catchTimer=setInterval(()=>{ note.textContent=`${remaining--} segundos`; if(remaining<0){clearInterval(spawn);clearInterval(catchTimer);note.textContent='¡Partida terminada!';}},1000); };
+    let bubbleTimer;
+    document.querySelector('#bubbleStart').onclick = () => { const field=document.querySelector('#bubbleField'), note=document.querySelector('#bubbleNote'); field.innerHTML=''; field.classList.remove('hidden'); clearInterval(bubbleTimer); let remaining=12; note.textContent='¡Explota tantas como puedas!'; const spawn=setInterval(()=>{const bonus=Math.random()<.035, b=document.createElement('button'),gold=!bonus&&Math.random()>.78;b.className='bubble'+(gold?' gold':'')+(bonus?' bonus-fragment':'');b.style.left=Math.random()*78+3+'%';b.style.top=Math.random()*50+8+'%';b.style.backgroundImage=bonus?'url(Imagenes/burbuja10.jpg)':`url(Imagenes/burbuja${Math.floor(Math.random()*7)+1}.jpg)`;b.onclick=()=>{addFragments(bonus?10:(gold?3:1));if(bonus)showToast('💎 ¡Burbuja especial! +10 fragmentos');b.remove();};field.appendChild(b);setTimeout(()=>b.remove(),3000);},550);bubbleTimer=setInterval(()=>{note.textContent=`${remaining--} segundos`;if(remaining<0){clearInterval(spawn);clearInterval(bubbleTimer);note.textContent='¡Partida terminada!';}},1000); };
+    const icons=['🌻','👢','⭐','🫧']; let first, locked, matches, memoryPairs;
+    document.querySelector('#memoryStart').onclick=()=>{const board=document.querySelector('#memoryBoard'),note=document.querySelector('#memoryNote'),memoryIcons=Math.random()<.08?[...icons,'💎']:icons;board.classList.remove('hidden');first=null;locked=false;matches=0;memoryPairs=memoryIcons.length;note.textContent='Encuentra todas las parejas.';board.innerHTML=[...memoryIcons,...memoryIcons].sort(()=>Math.random()-.5).map(icon=>`<button class="memory-card${icon==='💎'?' bonus-memory':''}" data-icon="${icon}" data-bonus="${icon==='💎'}">?</button>`).join('');};
+    document.querySelector('#memoryBoard').onclick=e=>{const card=e.target;if(!card.matches('.memory-card')||locked||card.classList.contains('open')||card.classList.contains('matched'))return;card.textContent=card.dataset.icon;card.classList.add('open');if(!first){first=card;return;}if(first.dataset.icon===card.dataset.icon){card.classList.add('matched');first.classList.add('matched');const bonus=card.dataset.bonus==='true';first=null;matches++;addFragments(bonus?10:2);if(bonus)showToast('💎 ¡Pareja especial! +10 fragmentos');if(matches===memoryPairs)document.querySelector('#memoryNote').textContent='¡Memorama completado!';}else{locked=true;setTimeout(()=>{card.textContent='?';first.textContent='?';card.classList.remove('open');first.classList.remove('open');first=null;locked=false;},700);}};
+    const pages=[1,2,3,4,5,6]; let page=0, argentinaClickChallengeComplete=false, argentinaVideoWatched=false, comicFinished=false;
+    const comicSection=document.querySelector('.comic'), comicArt=document.querySelector('#comicArt'), comicTitle=document.querySelector('#comicTitle'), comicText=document.querySelector('#comicText'), pageCounter=document.querySelector('#pageCounter'), prevPage=document.querySelector('#prevPage'), nextPage=document.querySelector('#nextPage');
+    function allRewardsUnlocked(){return rewards.filter(reward=>!reward.requiresAll).every(reward=>fragments>=reward.at);}
+    function updateComicAccess(){const unlocked=allRewardsUnlocked()&&argentinaClickChallengeComplete&&argentinaVideoWatched;comicSection.classList.toggle('locked',!unlocked);if(!unlocked){comicArt.textContent='🔒';comicTitle.textContent='Cómic bloqueado';comicText.textContent='Desbloquea todas las recompensas, dale 50 zapes a Argentina y termina su video para leerlo.';pageCounter.textContent='Completa ambos retos';prevPage.disabled=true;nextPage.disabled=true;return;}renderPage();}
+    function renderPage(){const image=pages[page];document.querySelector('#comicArt').innerHTML=`<img src="Imagenes/historieta${image}.jpg" alt="Historieta, página ${image}">`;document.querySelector('#comicTitle').textContent=`Historieta — Página ${image}`;document.querySelector('#comicText').textContent='forma de expresión gráfica que plasma imágenes sobre un espacio plano osease mis garabatos en paint.';document.querySelector('#pageCounter').textContent=`Página ${page+1} / ${pages.length}`;document.querySelector('#prevPage').disabled=page===0;document.querySelector('#nextPage').disabled=page===pages.length-1;}
+    document.querySelector('#prevPage').onclick=()=>{if(!comicSection.classList.contains('locked')){page--;renderPage();}}; document.querySelector('#nextPage').onclick=()=>{if(!comicSection.classList.contains('locked')){page++;renderPage();if(page===pages.length-1){comicFinished=true;updateGreetingFiles();}}}; document.addEventListener('click',()=>document.querySelector('#casinoMusic').play().catch(()=>{}),{once:true}); window.addEventListener('pagehide',()=>localStorage.removeItem('fragmentosRecuerdos'));
+    const argentinaClicker=document.querySelector('#argentinaClicker'), argentinaImage=document.querySelector('#argentinaImage'), argentinaClickCount=document.querySelector('#argentinaClickCount'), bonkSound=document.querySelector('#bonkSound'), clickerAdModal=document.querySelector('#clickerAdModal'), clickerAdVideo=document.querySelector('#clickerAdVideo');
+    let argentinaClicks=0, argentinaImageTimer, clickerAdTimer, clickerAdShown=false;
+    function closeClickerAd(){ clickerAdVideo.pause(); clickerAdVideo.currentTime=0; clickerAdModal.classList.add('hidden'); continueCasinoMusic(); }
+    function resetArgentinaClicker(){ argentinaClicks=0; clickerAdShown=false; argentinaClickCount.textContent='0 / 50'; argentinaImage.src='Imagenes/argentina.png'; }
+    argentinaClicker.addEventListener('click',()=>{
+      if(clickerAdShown)return;
+      argentinaClicks=Math.min(argentinaClicks+1,50);
+      argentinaClickCount.textContent=`${argentinaClicks} / 50`;
+      argentinaImage.src='Imagenes/argentina2.png';
+      argentinaClicker.classList.remove('clicked');
+      void argentinaClicker.offsetWidth;
+      argentinaClicker.classList.add('clicked');
+      const bonk=bonkSound.cloneNode();
+      bonk.play().catch(()=>{});
+      bonk.addEventListener('ended',()=>bonk.remove(),{once:true});
+      clearTimeout(argentinaImageTimer);
+      argentinaImageTimer=setTimeout(()=>{argentinaImage.src='Imagenes/argentina.png';},1000);
+      if(argentinaClicks===50){
+        argentinaClickChallengeComplete=true;
+        updateComicAccess();
+        clearTimeout(clickerAdTimer);
+        clickerAdShown=true;
+        clickerAdTimer=setTimeout(()=>{
+          clickerAdModal.classList.remove('hidden');
+          clickerAdVideo.currentTime=0;
+          clickerAdVideo.play().catch(()=>{});
+        },4000);
+      }
+    });
+    document.querySelector('#clickerAdClose').onclick=closeClickerAd;
+    clickerAdModal.addEventListener('click',e=>{if(e.target===clickerAdModal)closeClickerAd();});
+    const greetingFiles=document.querySelector('#greetingFiles'), greetingCountdown=document.querySelector('#greetingCountdown'), greetingButtons=[...document.querySelectorAll('[data-greeting-video]')];
+    const greetingWait=60*60*1000;
+    let greetingVisitStartedAt=Date.now(), greetingTimer;
+    function formatGreetingTime(milliseconds){const seconds=Math.max(0,Math.ceil(milliseconds/1000)), hours=Math.floor(seconds/3600), minutes=Math.floor((seconds%3600)/60), secs=seconds%60;return [hours,minutes,secs].map(value=>String(value).padStart(2,'0')).join(':');}
+    function updateGreetingFiles(){const requirementsMet=allRewardsUnlocked()&&argentinaClickChallengeComplete&&argentinaVideoWatched&&comicFinished;if(!requirementsMet)return;greetingFiles.classList.remove('hidden');const remaining=Math.max(0,greetingWait-(Date.now()-greetingVisitStartedAt));const available=remaining===0;greetingCountdown.textContent=available?'Archivos disponibles':`Disponible en ${formatGreetingTime(remaining)}`;greetingButtons.forEach(button=>button.disabled=!available);if(available)clearInterval(greetingTimer);}
+    greetingTimer=setInterval(updateGreetingFiles,1000);
+    greetingButtons.forEach(button=>button.addEventListener('click',()=>openAd(button.textContent.trim(), 'video', button.dataset.greetingVideo)));
+    clickerAdVideo.addEventListener('ended',()=>{argentinaVideoWatched=true;closeClickerAd();resetArgentinaClicker();updateComicAccess();updateGreetingFiles();});
+    window.addEventListener('pageshow',event=>{if(event.persisted){greetingVisitStartedAt=Date.now();greetingFiles.classList.add('hidden');comicFinished=false;argentinaVideoWatched=false;clearInterval(greetingTimer);greetingTimer=setInterval(updateGreetingFiles,1000);}});
+    render();
+    updateComicAccess();
+  </script>
+</body>
+</html>

@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+
+<html lang="es">
+
+<head>
+
+<meta charset="UTF-8">
+
+<title>Reproductor</title>
+
+<link rel="stylesheet" href="reproductor.css">
+
+</head>
+
+
+<body class="mini-body">
+
+<div class="reproductor">
+
+<button class="minimizar" onclick="minimizar()">
+➖
+</button>
+
+
+<div class="disco">
+
+🎵
+
+</div>
+
+
+<h3>
+Mi música
+</h3>
+
+
+<div class="nombre-cancion">
+
+<p id="nombreCancion">
+Cargando...
+</p>
+
+</div>
+
+
+
+<audio id="audio">
+
+<source src="" type="audio/mp3">
+
+</audio>
+
+
+
+<div class="barra">
+
+<input 
+type="range" 
+id="progreso"
+value="0">
+
+</div>
+
+<div class="volumen">
+
+🔊
+
+<input 
+type="range"
+id="volumen"
+min="0"
+max="1"
+step="0.01"
+value="1">
+
+</div>
+
+<div class="tiempo">
+
+<span id="actual">
+0:00
+</span>
+
+
+<span id="duracion">
+0:00
+</span>
+
+</div>
+
+
+
+<div class="botones">
+
+
+<button onclick="aleatoria()">
+
+🔀
+
+</button>
+
+
+<button onclick="repetirCancion()" id="repetir" title="Repetir cancion">
+
+&#128257;
+
+</button>
+
+
+<button onclick="anterior()">
+
+⏮
+
+</button>
+
+
+
+<button onclick="playPause()" id="play">
+
+▶️
+
+</button>
+
+
+
+<button onclick="siguiente()">
+
+⏭
+
+</button>
+
+
+
+</div>
+
+
+</div>
+
+
+
+<script src="reproductor.js"></script>
+
+
+</body>
+
+</html>

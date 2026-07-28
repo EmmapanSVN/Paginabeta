@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<style>
+  html, body { margin:0; min-height:100%; overflow:hidden; }
+  .contenido-principal { display:block; width:100%; height:100dvh; border:0; }
+  .reproductor-global { position:fixed; right:20px; bottom:20px; width:270px; height:230px; border:0; z-index:9999; }
+  @media (max-width:700px) { .contenido-principal { height:100dvh; } .reproductor-global { right:8px; bottom:8px; width:270px; height:230px; } }
+  @media (max-width:420px) { .reproductor-global { width:calc(100vw - 16px); height:222px; } }
+</style>
+</head>
+
+<body>
+
+
+<iframe 
+src="index.html"
+name="contenido"
+class="contenido-principal">
+</iframe>
+
+
+<iframe 
+src="reproductor.html"
+class="reproductor-global">
+</iframe>
+
+
+</body>
+</html>

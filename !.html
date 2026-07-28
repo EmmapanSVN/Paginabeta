@@ -1,0 +1,305 @@
+
+<!DOCTYPE html>
+
+<html lang="es">
+
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+
+<title>
+Galería
+</title>
+
+
+<link rel="stylesheet" href="estilos.css">
+
+<link rel="stylesheet" href="anuncios.css">
+
+
+</head>
+
+<audio id="musica" autoplay loop>
+  <source src="musica/girasol.mp3" type="audio/mpeg">
+</audio>
+
+<audio id="musicaEspecial" loop>
+  <source src="musica/especial.mp3" type="audio/mpeg">
+</audio>
+
+<audio id="musicaGary" src="musica/gary.mp3"></audio>
+
+<!-- consola oculta -->
+<div id="console" class="console hidden">
+  <p>> sistema listo...</p>
+  <input id="cmd" type="text" placeholder="escribe comando..." autocomplete="off">
+</div>
+
+<body>
+
+
+
+<!-- CABECERA -->
+
+<header>
+
+
+<h1>
+⊂( ◕‿◕ )⊃ ¡𝙵𝚎𝚕𝚒𝚣 𝚌𝚞𝚖𝚙𝚕𝚎𝚊ñ𝚘𝚜, 𝙰𝚕𝚒! ⊂( ◕‿◕ )⊃
+</h1>
+
+
+<p>
+¿̶̨̺̘͉͚͇̻̲̰͎̖͒̿̿̋̉͑͒̈́́̀̌̓͂̿̿̅̽͋̏͑͐́̌̂͂̓̐͂̑̊͘͝¿¿¿̶̨̺̘͉͚͇̻̲̰͎̖͒̿̿̋̉͑͒̈́́̀̌̓͂̿̿̅̽͋̏͑͐́̌̂͂̓̐͂̑̊͘͝¿¿¿/Ľ̵͙̖͓͔̬͉͈͓̮͙͚͚̙̲̟̘̃̍̃͂̾̔̏͋̋̍̍̌͑̈́͠͠U̵̼̣̪̿̑͐͋̑̓̑Ģ̶̢̡̬͖͓̠͍̥̺̫̫̳̜͊̓̐̄̅̍͛͘͘̚Ǎ̶̦̔̉͒̑̃̈́̎̾̑́͆̋̽͗̓̕Ŗ̴̧̥̖̙̣̦̜̝͋̐̾̋̆̈͐̎͛́͛͊̚͘ͅͅ ̸͓̗̙͙̻̈́̍͐͛̄̋S̸̨̺̮̘̳̺͛͑͌̊͐̅̊̋̓̋͒̔̈́E̷͙̺͌̈Č̵̨̻̭̥̲̩̣̰͌͋̀̈́̇̀̉͜ͅͅR̴̢̛̯̟̞͈͍̤̍̉͐͂Ę̶̩͓̫͓̰͔̻̟̜̭͙̉̆̀͑͒̇̄͗͠ͅT̸̡̢̯͔̦̙̭͍̳͙̜͈͖̘̏͋̉̌̄͜Ọ̵͖͎̗͎̬͚̥͇͔͚͖̖͂̅̾̽̈̾̈̿̂̌͌͑͘͝ͅ/????̶̲̲̫̯̩̣̗̥͍͌͑????̶̲̲̫̯̩̣̗̥͍͌͑
+</p>
+
+
+</header>
+
+<!-- MENU -->
+
+<nav>
+
+<a href="index.html" target="contenido">
+¿̶̨̺̘͉͚͇̻̲̰͎̖͒̿̿̋̉͑͒̈́́̀̌̓͂̿̿̅̽͋̏͑͐́̌̂͂̓̐͂̑̊͘͝ INICIO ?̶̲̲̫̯̩̣̗̥͍͌͑
+</a>
+
+<a href="galeria.html" target="contenido">
+¿̶̨̧̺̘͉͚͇̻̲̰͎̖̭͇͒̿̿̋̉͑͒̈́́̀̌̓͂̿̿̅̽͋̏͑͐́̌̂͂̓̐͂̑̊͘͝ MOMENTOS ?̶̲̲̫̯̩̣̗̥͍͌͑
+</a>
+
+<a href="video.html" target="contenido">
+¿̶̨̧̺̘͉͚͇̻̲̰͎̖̭͇͒̿̿̋̉͑͒̈́́̀̌̓͂̿̿̅̽͋̏͑͐́̌̂͂̓̐͂̑̊͘͝ VIDEO ESPECIAL ?̶̲̲̫̯̩̣̗̥͍͌͑
+</a>
+
+<a href="secreto.html" target="contenido">
+¿̶̨̧̺̘͉͚͇̻̲̰͎̖̭͇͒̿̿̋̉͑͒̈́́̀̌̓͂̿̿̅̽͋̏͑͐́̌̂͂̓̐͂̑̊͘͝ REDEEM A CODE ?̶̲̲̫̯̩̣̗̥͍͌͑
+</a>
+
+</nav>
+
+<div class="boton-poema">
+
+<button onclick="pedirCodigoPoema()">
+🌻 𝘚𝘰𝘭𝘰 𝘱𝘦𝘳𝘴𝘰𝘯𝘢𝘭 𝘢𝘶𝘵𝘰𝘳𝘪𝘻𝘢𝘥𝘰 🌻
+</button>
+
+</div>
+
+<!-- SECCION POEMA SECRETO 🌻 -->
+
+<section id="poema" class="poema-oculto">
+
+<img src="imagenes/flores/rama1.png" class="flor rama1">
+
+<img src="imagenes/flores/rama2.png" class="flor rama2">
+
+<img src="imagenes/flores/girasol1.png" class="flor flor1">
+
+<img src="imagenes/flores/girasol3.png" class="flor flor2">
+
+<img src="imagenes/flores/girasol2.png" class="flor flor3">
+
+<img src="imagenes/flores/girasol4.png" class="flor flor4">
+
+<img src="imagenes/flores/girasol5.png" class="flor flor5">
+
+<img src="imagenes/flores/girasol6.png" class="flor flor6">
+
+<img src="imagenes/flores/girasol7.png" class="flor flor7">
+
+<img src="imagenes/flores/girasol8.png" class="flor flor8">
+
+<img src="imagenes/flores/girasol9.png" class="flor flor9">
+
+<img src="imagenes/flores/girasol10.png" class="flor flor10">
+
+<img src="imagenes/flores/girasol11.png" class="flor flor11">
+
+<img src="imagenes/flores/girasol12.png" class="flor flor12">
+
+<img src="imagenes/flores/girasol13.png" class="flor flor13">
+
+
+<div class="carta-poema">
+
+
+<h2>
+🌻 𝙀𝙡𝙡𝙖 𝙣𝙖𝙘𝙞ó 𝙚𝙣 𝙟𝙪𝙡𝙞𝙤🌻
+
+<button class="btn-video" onclick="abrirVideoPoema()">
+        🎬
+    </button>
+
+</h2>
+
+
+<p>
+
+𝙽𝚘 𝚜é 𝚜𝚒 𝚏𝚞𝚎 𝚎𝚕 𝚖𝚊𝚛 𝚚𝚞𝚒𝚎𝚗 𝚝𝚎 𝚒𝚗𝚟𝚎𝚗𝚝ó
+𝚘 𝚜𝚒 𝚏𝚞𝚎 𝚎𝚕 𝚌𝚒𝚎𝚕𝚘 𝚌𝚞𝚊𝚗𝚍𝚘 𝚜𝚎 𝚌𝚊𝚗𝚜ó 𝚍𝚎 𝚎𝚜𝚝𝚊𝚛 𝚜𝚎𝚛𝚒𝚘,
+𝚙𝚎𝚛𝚘 𝚕𝚕𝚎𝚐𝚊𝚜𝚝𝚎 𝚊𝚜í…
+𝚌𝚘𝚗 𝚎𝚕 𝚊𝚕𝚖𝚊 𝚑𝚎𝚌𝚑𝚊 𝚍𝚎 𝚕𝚞𝚣 𝚢 𝚍𝚎 𝚖𝚒𝚜𝚝𝚎𝚛𝚒𝚘.
+
+<br><br>
+
+𝙻𝚕𝚘𝚛𝚊𝚜 𝚌𝚘𝚖𝚘 𝚜𝚒 𝚎𝚕 𝚖𝚞𝚗𝚍𝚘 𝚝𝚎 𝚑𝚊𝚋𝚕𝚊𝚛𝚊 𝚍𝚎 𝚌𝚎𝚛𝚌𝚊,
+𝚢 𝚊ú𝚗 𝚊𝚜í 𝚜𝚒𝚐𝚞𝚎𝚜 𝚌𝚛𝚎𝚢𝚎𝚗𝚍𝚘 𝚎𝚗 𝚕𝚘 𝚋𝚘𝚗𝚒𝚝𝚘.
+𝚃𝚎 𝚎𝚗𝚊𝚖𝚘𝚛𝚊𝚗 𝚕𝚘𝚜 𝚊𝚝𝚊𝚛𝚍𝚎𝚌𝚎𝚛𝚎𝚜 𝚜𝚒𝚗 𝚙𝚛𝚒𝚜𝚊,
+𝚕𝚊 𝚕𝚞𝚗𝚊 𝚚𝚞𝚎 𝚘𝚋𝚜𝚎𝚛𝚟𝚊 𝚎𝚗 𝚜𝚒𝚕𝚎𝚗𝚌𝚒𝚘,
+𝚢 𝚕𝚘𝚜 𝚍𝚎𝚝𝚊𝚕𝚕𝚎𝚜 𝚚𝚞𝚎 𝚘𝚝𝚛𝚘𝚜 𝚗𝚘 𝚖𝚒𝚛𝚊𝚗.
+
+<br><br>
+
+𝙰𝚖𝚊𝚜 𝚜𝚒𝚗 𝚖𝚎𝚍𝚒𝚍𝚊𝚜, 𝚜𝚒𝚗 𝚖𝚒𝚎𝚍𝚘, 𝚜𝚒𝚗 𝚙𝚊𝚞𝚜𝚊,
+𝚍𝚊𝚜 𝚖á𝚜 𝚍𝚎 𝚕𝚘 𝚚𝚞𝚎 𝚝𝚎 𝚊𝚝𝚛𝚎𝚟𝚎𝚜 𝚊 𝚛𝚎𝚌𝚒𝚋𝚒𝚛,
+𝚢 𝚊𝚞𝚗𝚚𝚞𝚎 𝚎𝚕 𝚖𝚞𝚗𝚍𝚘 𝚊 𝚟𝚎𝚌𝚎𝚜 𝚝𝚎 𝚙𝚎𝚜𝚎,
+𝚜𝚒𝚐𝚞𝚎𝚜 𝚜𝚒𝚎𝚗𝚍𝚘 𝚝𝚎𝚛𝚗𝚞𝚛𝚊 𝚎𝚗 𝚖𝚘𝚟𝚒𝚖𝚒𝚎𝚗𝚝𝚘.
+
+<br><br>
+
+𝙴𝚛𝚎𝚜 𝚒𝚗𝚝𝚞𝚒𝚌𝚒ó𝚗 𝚚𝚞𝚎 𝚗𝚘 𝚜𝚎 𝚎𝚚𝚞𝚒𝚟𝚘𝚌𝚊,
+𝚌𝚘𝚛𝚊𝚣ó𝚗 𝚚𝚞𝚎 𝚜𝚒𝚎𝚗𝚝𝚎 𝚊𝚗𝚝𝚎𝚜 𝚍𝚎 𝚎𝚗𝚝𝚎𝚗𝚍𝚎𝚛,
+𝚢 𝚞𝚗𝚊 𝚏𝚘𝚛𝚖𝚊 𝚖𝚞𝚢 𝚝𝚞𝚢𝚊 𝚍𝚎 𝚙𝚛𝚘𝚝𝚎𝚐𝚎𝚛𝚝𝚎…
+𝚊𝚕𝚎𝚓á𝚗𝚍𝚘𝚝𝚎 𝚍𝚎 𝚕𝚘 𝚚𝚞𝚎 𝚙𝚘𝚍𝚛í𝚊 𝚍𝚘𝚕𝚎𝚛.
+
+<br><br>
+
+𝚈 𝚢𝚘, 𝚜𝚒𝚗 𝚚𝚞𝚎𝚛𝚎𝚛𝚕𝚘 𝚍𝚎𝚕 𝚝𝚘𝚍𝚘,
+𝚖𝚎 𝚎𝚗𝚌𝚘𝚗𝚝𝚛é 𝚖𝚒𝚛á𝚗𝚍𝚘𝚝𝚎 𝚍𝚒𝚜𝚝𝚒𝚗𝚝𝚘,
+𝚌𝚘𝚖𝚘 𝚚𝚞𝚒𝚎𝚗 𝚍𝚎𝚜𝚌𝚞𝚋𝚛𝚎 𝚞𝚗 𝚕𝚞𝚐𝚊𝚛 𝚋𝚘𝚗𝚒𝚝𝚘
+𝚢 𝚢𝚊 𝚗𝚘 𝚚𝚞𝚒𝚎𝚛𝚎 𝚒𝚛𝚜𝚎.
+
+<br><br>
+
+𝚝𝚞𝚜 𝚘𝚓𝚘𝚜 𝚜𝚘𝚗 𝚎𝚕 𝚙𝚞𝚎𝚛𝚝𝚘 𝚍𝚘𝚗𝚍𝚎 𝚊𝚗𝚌𝚕𝚊 𝚖𝚒 𝚍𝚎𝚜𝚝𝚒𝚗𝚘,
+𝚢 𝚝𝚞 𝚛𝚒𝚜𝚊, 𝚎𝚕 𝚏𝚊𝚛𝚘 𝚚𝚞𝚎 𝚒𝚕𝚞𝚖𝚒𝚗𝚊 𝚖𝚒 𝚌𝚊𝚖𝚒𝚗𝚘.
+𝚂𝚒𝚎𝚗𝚍𝚘 𝚊𝚖𝚒𝚐𝚘𝚜 𝚎𝚖𝚙𝚎𝚣𝚊𝚖𝚘𝚜 𝚎𝚜𝚝𝚊 𝚑𝚎𝚛𝚖𝚘𝚜𝚊 𝚝𝚛𝚊𝚟𝚎𝚜í𝚊,
+𝚙𝚎𝚛𝚘 𝚑𝚘𝚢 𝚍𝚎𝚜𝚌𝚞𝚋𝚛𝚘 𝚚𝚞𝚎 𝚊 𝚝𝚞 𝚕𝚊𝚍𝚘,
+𝚕𝚊 𝚟𝚒𝚍𝚊 𝚎𝚜 𝚙𝚞𝚛𝚊 𝚙𝚘𝚎𝚜í𝚊.
+
+𝙽𝚘 𝚜é 𝚜𝚒 𝚎𝚜 𝚕𝚊 𝚌𝚘𝚜𝚝𝚞𝚖𝚋𝚛𝚎 𝚘 𝚎𝚜𝚝𝚎 𝚕𝚘𝚌𝚘 𝚌𝚘𝚛𝚊𝚣ó𝚗,
+𝚚𝚞𝚎 𝚊𝚕 𝚖𝚒𝚛𝚊𝚛𝚝𝚎 𝚍𝚎 𝚎𝚜𝚝𝚊 𝚏𝚘𝚛𝚖𝚊
+
+𝚖𝚎 𝚑𝚊𝚌𝚎 𝚙𝚎𝚛𝚍𝚎𝚛 𝚕𝚊 𝚛𝚊𝚣ó𝚗.
+
+</p>
+
+<section id="videoPoema" class="popup-video">
+
+    <div class="video-contenido">
+
+        <video id="videoEspecial" controls onended="cerrarVideoPoema()">
+
+    <source src="video/poema.mp4" type="video/mp4">
+
+</video>
+
+        <button onclick="cerrarVideoPoema()">
+            Cerrar ❌
+        </button>
+
+    </div>
+
+</section>
+
+<button onclick="abrirPoemaEspecial()">
+🌻 Abrir otra carta 🌻
+</button>
+
+<button onclick="cerrarPoema()">
+Cerrar 🌻
+</button>
+
+
+</div>
+
+
+</section>
+
+<section id="calendarioGary" class="calendario-gary" role="dialog" aria-modal="true" aria-labelledby="tituloCalendarioGary" hidden>
+  <div class="marco-calendario-gary">
+    <div class="girasoles-calendario-gary" aria-hidden="true">
+      <img src="Imagenes/flores/girasol7.png" alt=""><img src="Imagenes/flores/girasol8.png" alt=""><img src="Imagenes/flores/girasol12.png" alt=""><img src="Imagenes/flores/girasol13.png" alt="">
+      <img src="Imagenes/flores/girasol7.png" alt=""><img src="Imagenes/flores/girasol8.png" alt=""><img src="Imagenes/flores/girasol12.png" alt=""><img src="Imagenes/flores/girasol13.png" alt="">
+      <img src="Imagenes/flores/girasol12.png" alt=""><img src="Imagenes/flores/girasol13.png" alt=""><img src="Imagenes/flores/girasol7.png" alt=""><img src="Imagenes/flores/girasol8.png" alt="">
+    </div>
+    <button class="cerrar-calendario-gary" type="button" onclick="cerrarCalendarioGary()" aria-label="Cerrar calendario">×</button>
+    <h2 id="tituloCalendarioGary">Calendario de Gary</h2>
+    <p id="indicadorCalendarioGary">Hoja 1 de 4 · haz clic para arrancarla</p>
+    <div id="hojasCalendarioGary" class="hojas-calendario-gary" aria-label="Calendario de cuatro hojas">
+      <img src="Imagenes/gary1.jpg" alt="Hoja 1 del calendario de Gary"><img src="Imagenes/gary2.jpg" alt="Hoja 2 del calendario de Gary"><img src="Imagenes/gary3.jpg" alt="Hoja 3 del calendario de Gary"><img src="Imagenes/gary4.jpg" alt="Hoja 4 del calendario de Gary">
+    </div>
+  </div>
+</section>
+
+<section id="poemaEspecial" class="poema-especial">
+
+
+<div class="carta-poema">
+
+
+<h2>
+🌻¿ 🌻 ?🌻 ¿🌻 ?🌻
+</h2>
+
+
+<p>
+
+𝙽𝚘 𝚑𝚒𝚌𝚎 𝚎𝚜𝚝𝚊 𝚙á𝚐𝚒𝚗𝚊 𝚙𝚘𝚛𝚚𝚞𝚎 𝚜𝚞𝚙𝚒𝚎𝚛𝚊 𝚙𝚛𝚘𝚐𝚛𝚊𝚖𝚊𝚛 𝚌𝚘𝚖𝚙𝚕𝚎𝚝𝚊𝚖𝚎𝚗𝚝𝚎, 𝚍𝚎 𝚑𝚎𝚌𝚑𝚘 𝚊𝚙𝚛𝚎𝚗𝚍𝚒 𝚎𝚗 𝚎𝚜𝚝𝚎 𝚞𝚕𝚝𝚒𝚖𝚘 𝚖𝚎𝚜.
+
+<br><br>
+𝙻𝚊 𝚑𝚒𝚌𝚎 𝚙𝚘𝚛𝚚𝚞𝚎 𝚚𝚞𝚎𝚛í𝚊 𝚛𝚎𝚐𝚊𝚕𝚊𝚛𝚝𝚎 𝚊𝚕g𝚘 𝚚𝚞𝚎 𝚗𝚘 𝚙𝚞𝚍𝚒𝚎𝚛𝚊 𝚌𝚘𝚖𝚙𝚛𝚊𝚛𝚜𝚎.
+𝙰𝚕g𝚘 𝚚𝚞𝚎 𝚙𝚞𝚍𝚒𝚎𝚛𝚊𝚜 𝚊𝚋𝚛𝚒𝚛 𝚍𝚎𝚗𝚝𝚛𝚘 𝚍𝚎 𝚊𝚕g𝚞𝚗𝚘𝚜 𝚊ñ𝚘𝚜 𝚢 𝚛𝚎𝚌𝚘𝚛𝚍𝚊𝚛 𝚎𝚜𝚝𝚎 𝚖𝚘𝚖𝚎𝚗𝚝𝚘.
+<br><br>
+
+𝙴𝚜𝚝𝚊 𝚌𝚊𝚗𝚌𝚒ó𝚗 𝚐𝚞𝚊𝚛𝚍𝚊 𝚞𝚗 𝚙𝚎𝚚𝚞𝚎ñ𝚘 𝚙𝚎𝚍𝚊𝚣𝚘
+𝚍𝚎 𝚝𝚘𝚍𝚘 𝚊𝚚𝚞𝚎𝚕𝚕𝚘 𝚚𝚞𝚎 𝚖𝚎 𝚑𝚊𝚌𝚎𝚜 𝚜𝚎𝚗𝚝𝚒𝚛.
+<br><br>
+
+𝙷𝚊𝚜 𝚟𝚒𝚜𝚝𝚘 𝚝𝚘𝚍𝚊𝚜 𝚕𝚊𝚜 𝚏𝚘𝚝𝚘𝚐𝚛𝚊𝚏í𝚊𝚜. (creo)
+
+𝙷𝚊𝚜 𝚍𝚎𝚜𝚌𝚞𝚋𝚒𝚎𝚛𝚝𝚘 𝚝𝚘𝚍𝚘𝚜 𝚕𝚘𝚜 𝚌ó𝚍𝚒𝚐𝚘𝚜. (creo)
+
+𝙿𝚎𝚛𝚘 𝚎𝚕 𝚟𝚎𝚛𝚍𝚊𝚍𝚎𝚛𝚘 𝚛𝚎𝚐𝚊𝚕𝚘...
+
+𝚜𝚒𝚎𝚖𝚙𝚛𝚎 𝚏𝚞𝚒𝚜𝚝𝚎 𝚝ú.
+
+<br><br>
+
+𝙵𝚎𝚕𝚒𝚣 𝚌𝚞𝚖𝚙𝚕𝚎𝚊ñ𝚘𝚜 𝙰𝚕𝚒.
+
+𝙶𝚛𝚊𝚌𝚒𝚊𝚜 𝚙𝚘𝚛 𝚎𝚜𝚝𝚎 𝚊ñ𝚘.
+
+𝙴𝚜𝚙𝚎𝚛𝚘 𝚚𝚞𝚎 𝚎𝚕 𝚜𝚒𝚐𝚞𝚒𝚎𝚗𝚝𝚎 𝚝𝚎𝚗𝚐𝚊 𝚝𝚘𝚍𝚊𝚟í𝚊 𝚖á𝚜
+𝚖𝚘𝚖𝚎𝚗𝚝𝚘𝚜 𝚚𝚞𝚎 𝚊𝚕𝚐ú𝚗 𝚍í𝚊 𝚙𝚘𝚍𝚊𝚖𝚘𝚜 𝚟𝚘𝚕𝚟𝚎𝚛
+𝚊 𝚌𝚘𝚗𝚟𝚎𝚛𝚝𝚒𝚛 𝚎𝚗 𝚏𝚘𝚝𝚘𝚐𝚛𝚊𝚏í𝚊𝚜
+
+<br><br>
+
+Atte: Emmanuel
+
+</p>
+
+
+<button onclick="cerrarPoemaEspecial()">
+Cerrar 🌻
+</button>
+
+
+</div>
+
+
+</section>
+
+
+<script src="script.js"></script>
+<script src="girasoles-sorpresa.js"></script>
+
+</body>
+
+</html>
